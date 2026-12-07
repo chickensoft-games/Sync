@@ -354,9 +354,9 @@ var autoCache = new AutoCache();
 using var binding = autoCache.Bind();
 
 binding
-  .OnUpdate<UpdateName>(
-    (name) => Console.WriteLine($"Name Updated: {name}")
-  )
+  .OnUpdate(
+    (in UpdateName name) => Console.WriteLine($"Name Updated: {name}")
+  );
 
 autoCache.Update(new UpdateName("Pickles"));
 autoCache.Update(new UpdateName("Sven"));
